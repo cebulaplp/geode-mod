@@ -1,0 +1,39 @@
+{
+  "geode": "4.3.1",
+  "gd": {
+    "win": "2.2074",
+    "android": "2.2074",
+    "mac": "2.2074"
+  },
+  "id": "cebulaplp.autobot",
+  "name": "AutoBot",
+  "version": "v1.0.1",
+  "developer": "cebulaplp",
+  "description": "Bot który sam przechodzi level – widzisz jak ikonka leci. Działa najlepiej na Auto i łatwych levelach.",
+  "tags": ["cheat", "bot", "gameplay"],
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "Włącz AutoBot",
+      "description": "Bot trzyma jump non-stop. Widzisz jak przechodzi level.",
+      "default": true
+    },
+    "delay": {
+      "type": "float",
+      "name": "Opóźnienie startu (s)",
+      "description": "Ile sekund poczekać przed startem bota.",
+      "default": 0.25,
+      "min": 0.0,
+      "max": 3.0,
+      "control": {
+        "slider": true
+      }
+    },
+    "only-normal": {
+      "type": "bool",
+      "name": "Tylko normal mode",
+      "description": "Wyłącz bota w practice.",
+      "default": false
+    }
+  }
+}
