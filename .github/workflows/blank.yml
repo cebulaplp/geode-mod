@@ -1,0 +1,31 @@
+
+name: Build AutoBot Geode
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build AutoBot for Windows
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: latest
+          target: Win64
+
+      - name: Upload GEODE file
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoBot-PC
+          path: ${{ steps.build.outputs.build-output }}/
+          if-no-files-found: error
