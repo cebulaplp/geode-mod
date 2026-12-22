@@ -11,10 +11,6 @@ jobs:
   build:
     runs-on: windows-latest
 
-    defaults:
-      run:
-        working-directory: instant-complete
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,10 +21,11 @@ jobs:
         with:
           sdk: "4.3.1"
           target: Win64
+          path: instant-complete
 
       - name: Upload GEODE
         uses: actions/upload-artifact@v4
         with:
           name: AutoBot-PC
-          path: instant-complete/build/**/*.geode
+          path: ${{ steps.build.outputs.build-output }}
           if-no-files-found: error
